@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý tài sản IT - EMASI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Tự động làm mới trang khi code JSX/HTML được chỉnh sửa và lưu
+      (function() {
+        let currentVersion = null;
+        async function checkUpdate() {
+          try {
+            const res = await fetch('/api/version', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (currentVersion === null) {
+              currentVersion = data.v;
+            } else if (data.v && data.v !== currentVersion) {
+              console.log('[AutoReload] Phát hiện thay đổi file JSX/HTML! Đang tự động làm mới...');
+              window.location.reload();
+            }
+          } catch (e) {}
+        }
+        setInterval(checkUpdate, 1500);
+      })();
+    </script>
+  </body>
+</html>

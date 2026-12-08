@@ -1,0 +1,24 @@
+services:
+  asset-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asset-manager
+    restart: unless-stopped
+    ports:
+      - "3446:3446"
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend:/app/backend
+      - ./dist:/app/dist
+    environment:
+      - PORT=3446
+      - NODE_ENV=production
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: asset-manager-tunnel
+    restart: unless-stopped
+    network_mode: "service:asset-manager"
+    command: tunnel --no-autoupdate run --token eyJhIjoiYWQyYzlhMWUyNzE2NmJkNzlhMTdiYWNlZGZmYzk5YzYiLCJ0IjoiNDkyZTgzZmQtNGRmNS00ZTc2LWI3NTItYzQ1OWIyMWE4NzQwIiwicyI6IlpHWmlObUUwT0dRdE5UQTRZaTAwTnpabExUa3pOR1F0TmpsbU1EVmhNakZpTXprdyJ9
+
